@@ -23,6 +23,7 @@ Example Flutter call:
     var response = await request.send();
 """
 
+import functools
 import json
 import os
 from io import BytesIO
@@ -30,7 +31,7 @@ from pathlib import Path
 
 import albumentations as A
 import cv2
-import google.generativeai as genai
+import google.genai as genai
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -60,17 +61,19 @@ IMAGENET_STD     = (0.229, 0.224, 0.225)
 # ─────────────────────────────────────────────────────────────────────────────
 
 try:
-    genai.configure(api_key=GEMINI_API_KEY)
-    _gemini_model = genai.GenerativeModel(GEMINI_MODEL)
+    _gemini_client = genai.Client(api_key=GEMINI_API_KEY)
     print(f"✓ Gemini configured  (model: {GEMINI_MODEL})")
 except Exception as e:
-    _gemini_model = None
+    _gemini_client = None
     print(f"⚠️  Gemini setup failed: {e}")
 
 
+@functools.lru_cache(maxsize=50)
 def get_character_brief(character_name: str) -> str:
-    """Generate a short educational brief about the detected artifact via Gemini."""
-    if _gemini_model is None:
+    """Generate a short educational brief about the detected artifact via Gemini.
+    Cached per character — repeated detections are instant.
+    """
+    if _gemini_client is None:
         return "Gemini is not available."
 
     prompt = (
@@ -81,7 +84,10 @@ def get_character_brief(character_name: str) -> str:
         f"a mobile app audience visiting Egypt."
     )
     try:
-        response = _gemini_model.generate_content(prompt)
+        response = _gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+        )
         return response.text.strip()
     except Exception as e:
         return f"Could not generate brief: {e}"
