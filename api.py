@@ -239,6 +239,5 @@ async def predict(file: UploadFile = File(...)):
         "recognized":  recognized,
         "character":   top1_name,
         "confidence":  round(top1_conf, 4),
-        "top3":        top3,
         "brief":       brief,
     }
