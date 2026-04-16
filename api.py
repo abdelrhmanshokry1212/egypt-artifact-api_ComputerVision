@@ -46,7 +46,7 @@ from model import build_model
 # Config
 # ─────────────────────────────────────────────────────────────────────────────
 
-GEMINI_API_KEY   = os.environ.get("GEMINI_API_KEY", "AIzaSyCMOs-yWHdgy1VQs5AGB5lRnghJ5xhsZA8")
+GEMINI_API_KEY   = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODEL     = "gemini-3-flash-preview"
 CHECKPOINT_PATH  = Path("checkpoints/best_model.pth")
 CLASS_NAMES_PATH = Path("class_names.json")
