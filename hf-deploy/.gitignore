@@ -1,0 +1,33 @@
+# Model checkpoints (large binary files — copy manually)
+# checkpoints/ (not ignored on HF)
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+venv/
+env/
+.venv/
+
+# Data / datasets (not needed for inference)
+data/
+dataset/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
